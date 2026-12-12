@@ -14,6 +14,7 @@ export function EventActions({ event }: { event: SurEvent }) {
   // Count the viewer in the displayed numbers so the bar reacts to an RSVP.
   const count = Math.min(event.capacity, event.registered + (going ? 1 : 0));
   const full = event.registered >= event.capacity;
+  const closed = hydrated && s.ops.rsvpClosed.includes(event.slug);
   const past = Boolean(event.recap);
   const pct = (count / event.capacity) * 100;
   const maps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(event.address)}`;
@@ -44,6 +45,10 @@ export function EventActions({ event }: { event: SurEvent }) {
 
       {past ? (
         <p className="mt-4 text-sm text-muted">This one&apos;s done. See the recap below.</p>
+      ) : !reg && closed ? (
+        <p className="mt-5 rounded-sm bg-ink/5 p-3 text-sm font-medium" role="status">
+          RSVPs are closed for this one. Walk-ins welcome if there&apos;s room.
+        </p>
       ) : !reg ? (
         <>
           <button type="button" className="btn btn-primary mt-5 w-full" onClick={() => actions.register(event.slug)}>

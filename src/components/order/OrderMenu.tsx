@@ -143,6 +143,14 @@ export function OrderMenu() {
       </section>
 
       <ActiveOrderStrip />
+      {hydrated && (s.ops.orderingPaused.includes(loc.slug) || s.ops.cafeNotices[loc.slug]) && (
+        <div className="border-b border-line bg-lowers/25" role="status">
+          <p className="container-x py-3 text-sm">
+            <strong>{loc.shortName}:</strong>{" "}
+            {s.ops.orderingPaused.includes(loc.slug) ? "Mobile ordering is paused right now. You can still browse the menu, or pick another café." : null} {s.ops.cafeNotices[loc.slug]}
+          </p>
+        </div>
+      )}
       {banner && (
         <div className="bg-sunrise text-espresso" role="status">
           <div className="container-x flex flex-wrap items-center justify-between gap-3 py-3">

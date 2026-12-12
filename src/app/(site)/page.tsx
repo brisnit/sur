@@ -1,5 +1,6 @@
 import { Immersive } from "@/components/shell/AppShell";
 import { Hero } from "@/components/home/Hero";
+import { LiveCampaigns } from "@/components/home/LiveCampaigns";
 import { MorningRitual } from "@/components/home/MorningRitual";
 import {
   ApparelDrops,
@@ -24,6 +25,7 @@ export default function HomePage() {
     <>
       <Immersive />
       <Hero />
+      <LiveCampaigns />
       <MorningRitual />
       <FeaturedFilm />
       <Trending />

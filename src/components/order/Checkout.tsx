@@ -198,6 +198,11 @@ export function Checkout() {
                 Change café
               </Link>
             </div>
+            {hydrated && s.ops.orderingPaused.includes(loc.slug) && (
+              <p className="mt-3 rounded-sm border border-rust/40 bg-rust/10 p-3 text-sm font-medium" role="alert">
+                {loc.shortName} has paused mobile ordering. Change café to place this order.
+              </p>
+            )}
             {status && !status.open && (
               <p className="mt-3 rounded-sm border border-rust/40 bg-rust/5 p-3 text-sm" role="note">
                 {loc.shortName} is closed right now. A live café would only take scheduled orders for opening time; this sandbox still lets you place a demo order so you can try the full flow.
@@ -339,7 +344,7 @@ export function Checkout() {
               <span className="label-lg">Total</span>
               <span className="numeral text-4xl">{money(totals.total)}</span>
             </div>
-            <button type="submit" className="btn btn-primary mt-5 w-full justify-between" disabled={placing || !cart.length}>
+            <button type="submit" className="btn btn-primary mt-5 w-full justify-between" disabled={placing || !cart.length || (hydrated && s.ops.orderingPaused.includes(loc.slug))}>
               <span>{placing ? "Placing…" : `Place sandbox order`}</span>
               <span className="numeral text-lg">{money(totals.total)}</span>
             </button>

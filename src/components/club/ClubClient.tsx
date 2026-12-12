@@ -144,7 +144,9 @@ export function ClubClient() {
                       Last code: <strong>{redemption.code}</strong>
                     </p>
                   )}
-                  {minorBlocked ? (
+                  {hydrated && s.ops.rewardsPaused.includes(r.id) ? (
+                    <p className="mt-4 text-sm text-muted">Paused for now. Check back soon.</p>
+                  ) : minorBlocked ? (
                     <p className="mt-4 flex items-center gap-2 text-sm text-muted">
                       <Lock className="h-4 w-4" aria-hidden /> 18+ only
                     </p>

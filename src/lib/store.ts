@@ -26,6 +26,7 @@ import type {
   DrinkSelection,
   PostStatus,
   RecognitionLabel,
+  Role,
   ShopCartLine,
   ShopOrder,
   SportSlug,
@@ -56,6 +57,16 @@ export type WatchEntry = { position: number; duration: number; updatedAt: string
 export type Notice = { id: string; title: string; body: string; href: string; at: string; read: boolean };
 export type ModerationRecord = { status: PostStatus; note?: string; recognition?: RecognitionLabel; staffPick?: boolean; by: string; at: string };
 export type AuditEntry = { id: string; at: string; actor: string; role: string; action: string; target: string; note?: string };
+/** Operational switches staff flip from /admin. Each change is authorized by /api/admin/ops first. */
+export type Ops = {
+  rsvpClosed: string[];
+  orderingPaused: string[];
+  cafeNotices: Record<string, string>;
+  rewardsPaused: string[];
+  campaignsLive: string[];
+  suspended: string[];
+  roleGrants: Record<string, Role>;
+};
 export type Report = { id: string; postId: string; reason: string; at: string; status: "open" | "resolved" };
 
 export type DemoState = {
@@ -88,6 +99,7 @@ export type DemoState = {
   subscriptions: Subscription[];
   notifications: Notice[];
   redemptions: { rewardId: string; at: string; code: string }[];
+  ops: Ops;
 };
 
 const daysAgo = (n: number, h = 7) => new Date(Date.UTC(2026, 11, 11 - n, h + 8, 12)).toISOString();
@@ -185,6 +197,7 @@ export const initialState: DemoState = {
     { id: "n3", title: "Subscription ships Dec 18", body: "Gaviota House Blend · Pour Over grind.", href: "/profile?tab=subscriptions", at: daysAgo(1), read: true },
   ],
   redemptions: [],
+  ops: { rsvpClosed: [], orderingPaused: [], cafeNotices: {}, rewardsPaused: [], campaignsLive: [], suspended: [], roleGrants: {} },
 };
 
 // ————— store core —————
@@ -427,6 +440,10 @@ export const actions = {
   placeCafeOrder(opts: { tipRate: number; promo?: string; useReward?: boolean; scheduledFor?: string; address?: string; customerName?: string }): CafeOrder | null {
     const s0 = getState();
     if (!s0.cafeCart.length) return null;
+    if (s0.ops.orderingPaused.includes(s0.cafeLocation)) {
+      toast({ title: "Ordering is paused at this café", body: "Choose another café to continue.", tone: "warn" });
+      return null;
+    }
     const rewardCredit = opts.useReward ? Math.min(...s0.cafeCart.map((l) => l.unitPrice)) : 0;
     const totals = cafeTotals(s0.cafeCart, { tipRate: opts.tipRate, promo: opts.promo, rewardCredit, delivery: s0.fulfillment === "delivery" });
     const number = `SUR-${1043 + s0.orders.length}`;
@@ -661,8 +678,23 @@ export const actions = {
       return n;
     });
   },
-  resolveReport(id: string) {
-    set((s) => ({ ...s, reports: s.reports.map((r) => (r.id === id ? { ...r, status: "resolved" } : r)) }));
+  /** Apply an admin operation the server already authorized (see /api/admin/ops). */
+  applyOp(op: string, target: string, value: unknown, audit: AuditEntry) {
+    const flip = (list: string[], on: boolean) => (on ? Array.from(new Set([...list, target])) : list.filter((x) => x !== target));
+    set((s) => {
+      const o = s.ops;
+      let ops: Ops = o;
+      let reports = s.reports;
+      if (op === "events.rsvp") ops = { ...o, rsvpClosed: flip(o.rsvpClosed, Boolean(value)) };
+      else if (op === "cafes.ordering") ops = { ...o, orderingPaused: flip(o.orderingPaused, Boolean(value)) };
+      else if (op === "cafes.notice") ops = { ...o, cafeNotices: { ...o.cafeNotices, [target]: String(value ?? "") } };
+      else if (op === "rewards.availability") ops = { ...o, rewardsPaused: flip(o.rewardsPaused, !value) };
+      else if (op === "campaigns.live") ops = { ...o, campaignsLive: flip(o.campaignsLive, Boolean(value)) };
+      else if (op === "accounts.suspend") ops = { ...o, suspended: flip(o.suspended, Boolean(value)) };
+      else if (op === "roles.assign") ops = { ...o, roleGrants: { ...o.roleGrants, [target]: value as Role } };
+      else if (op === "reports.resolve") reports = s.reports.map((r) => (r.id === target ? { ...r, status: "resolved" } : r));
+      return { ...s, ops, reports, audit: [audit, ...s.audit] };
+    });
   },
 
   // events
@@ -672,6 +704,10 @@ export const actions = {
       if (!ev) return;
       const s0 = getState();
       if (s0.registrations.some((r) => r.eventSlug === eventSlug)) return;
+      if (s0.ops.rsvpClosed.includes(eventSlug)) {
+        toast({ title: "RSVPs are closed", body: ev.title, tone: "warn" });
+        return;
+      }
       const full = ev.registered >= ev.capacity;
       set((s) => ({
         ...s,
@@ -701,6 +737,10 @@ export const actions = {
     const r = rewardsCatalog.find((x) => x.id === rewardId);
     if (!r) return false;
     const s0 = getState();
+    if (s0.ops.rewardsPaused.includes(r.id)) {
+      toast({ title: "This reward is paused", body: "Check back soon.", tone: "warn" });
+      return false;
+    }
     if (s0.profile.isMinor && ADULT_ONLY_REWARDS.includes(r.id)) {
       toast({ title: "Not available for under-18 members", body: "In-person meetups are for members 18 and over.", tone: "warn" });
       return false;
