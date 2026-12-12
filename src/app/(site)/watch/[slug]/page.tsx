@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Immersive } from "@/components/shell/AppShell";
 import { DetailSkeleton } from "@/components/ui/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -120,8 +121,11 @@ async function FilmPageBody({ params }: { params: PageProps<"/watch/[slug]">["pa
 
 export default function FilmPage({ params }: PageProps<"/watch/[slug]">) {
   return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <FilmPageBody params={params} />
-    </Suspense>
+    <>
+      <Immersive />
+      <Suspense fallback={<DetailSkeleton />}>
+        <FilmPageBody params={params} />
+      </Suspense>
+    </>
   );
 }

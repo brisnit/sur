@@ -376,6 +376,9 @@ export type CafeOrder = {
   location: string;
   fulfillment: "pickup" | "scheduled" | "delivery";
   scheduledFor?: string;
+  /** Name called out at the bar (member first name or guest-entered). */
+  customerName?: string;
+  deliveryAddress?: string;
   lines: CafeCartLine[];
   subtotal: number;
   tax: number;

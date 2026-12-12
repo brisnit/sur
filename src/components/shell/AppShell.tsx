@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowRight, Clapperboard, Coffee, Home, Menu, Search, ShoppingBag, User, Waves, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { Photo } from "@/components/media/Photo";
 import { Sheet } from "@/components/ui/Sheet";
@@ -17,18 +17,19 @@ import { Toaster } from "./Toaster";
 
 const IMMERSIVE = /^\/($|watch\/?$|watch\/(?!shorts)[^/]+$|watch\/series\/|athletes\/[^/]+$|events\/[^/]+$|journal\/[^/]+$|sports\/[^/]+$|locations\/[^/]+$|lineup\/challenges\/[^/]+$|club$|about$)/;
 
+/**
+ * The shell never reads the URL at its root, so every route keeps a shared, instantly
+ * navigable App Shell. URL-dependent chrome reads usePathname inside its own Suspense boundary.
+ * Immersive pages render <Immersive /> and `main` drops its top padding via :has().
+ */
 export function AppShell({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
-  const immersive = IMMERSIVE.test(pathname);
-  const isShorts = pathname.startsWith("/watch/shorts");
-
-  useEffect(() => {
+  const closeOverlays = () => {
     setMenuOpen(false);
     setSearchOpen(false);
-  }, [pathname]);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -46,13 +47,28 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-paper focus:px-4 focus:py-3 focus:text-ink">
         Skip to content
       </a>
-      {!isShorts && <TopBar immersive={immersive} onMenu={() => setMenuOpen(true)} onSearch={() => setSearchOpen(true)} onDemo={() => setDemoOpen(true)} />}
-      <main id="main" className={`min-h-[100dvh] ${isShorts ? "" : "pb-safe-tab lg:pb-0"} ${immersive || isShorts ? "" : "pt-[var(--nav-h)]"}`}>
+      <Suspense fallback={<TopBar pathname="" onMenu={() => setMenuOpen(true)} onSearch={() => setSearchOpen(true)} onDemo={() => setDemoOpen(true)} />}>
+        <Routed>
+          {(pathname) => (
+            <>
+              <RouteChange pathname={pathname} onChange={closeOverlays} />
+              {!pathname.startsWith("/watch/shorts") && <TopBar pathname={pathname} onMenu={() => setMenuOpen(true)} onSearch={() => setSearchOpen(true)} onDemo={() => setDemoOpen(true)} />}
+            </>
+          )}
+        </Routed>
+      </Suspense>
+      <main id="main" className="min-h-[100dvh] pb-safe-tab pt-[var(--nav-h)] has-[[data-immersive]]:pt-0 lg:pb-0">
         {children}
       </main>
-      {!isShorts && <Footer />}
-      <TabBar />
-      <ActiveOrderPill />
+      <Suspense fallback={<Footer />}>
+        <Routed>{(pathname) => (pathname.startsWith("/watch/shorts") ? null : <Footer />)}</Routed>
+      </Suspense>
+      <Suspense fallback={<TabBar pathname="" />}>
+        <Routed>{(pathname) => <TabBar pathname={pathname} />}</Routed>
+      </Suspense>
+      <Suspense fallback={null}>
+        <Routed>{(pathname) => <ActiveOrderPill pathname={pathname} />}</Routed>
+      </Suspense>
       <MenuOverlay open={menuOpen} onClose={() => setMenuOpen(false)} />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <DemoSheet open={demoOpen} onClose={() => setDemoOpen(false)} />
@@ -85,8 +101,26 @@ function useScrollState() {
   return state;
 }
 
-function TopBar({ immersive, onMenu, onSearch, onDemo }: { immersive: boolean; onMenu: () => void; onSearch: () => void; onDemo: () => void }) {
-  const pathname = usePathname();
+/** Marks a page as full-bleed: the top bar starts transparent and main loses its top padding. */
+export function Immersive() {
+  return <span data-immersive hidden />;
+}
+
+function Routed({ children }: { children: (pathname: string) => ReactNode }) {
+  return <>{children(usePathname())}</>;
+}
+
+function RouteChange({ pathname, onChange }: { pathname: string; onChange: () => void }) {
+  const [last, setLast] = useState(pathname);
+  if (last !== pathname) {
+    setLast(pathname);
+    onChange();
+  }
+  return null;
+}
+
+function TopBar({ pathname, onMenu, onSearch, onDemo }: { pathname: string; onMenu: () => void; onSearch: () => void; onDemo: () => void }) {
+  const immersive = IMMERSIVE.test(pathname);
   const { scrolled, hidden } = useScrollState();
   const s = useDemo();
   const hydrated = useHydrated();
@@ -162,8 +196,7 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 
 const TAB_ICONS = { "/": Home, "/watch": Clapperboard, "/order": Coffee, "/lineup": Waves, "/shop": ShoppingBag } as const;
 
-function TabBar() {
-  const pathname = usePathname();
+function TabBar({ pathname }: { pathname: string }) {
   if (pathname.startsWith("/watch/shorts")) return null;
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-50 lg:hidden" style={{ paddingBottom: "var(--safe-b)" }}>
@@ -201,10 +234,9 @@ function TabBar() {
 
 const STAGE_LABEL = { received: "Order received", preparing: "Being prepared", ready: "Ready for pickup", completed: "Completed", out_for_delivery: "Out for delivery", delivered: "Delivered", cancelled: "Cancelled" } as const;
 
-function ActiveOrderPill() {
+function ActiveOrderPill({ pathname }: { pathname: string }) {
   const s = useDemo();
   const hydrated = useHydrated();
-  const pathname = usePathname();
   const [now, setNow] = useState(0);
   useEffect(() => {
     setNow(Date.now());
@@ -212,7 +244,7 @@ function ActiveOrderPill() {
     return () => clearInterval(t);
   }, []);
   const order = hydrated ? activeOrder(s, now) : undefined;
-  const hide = !order || pathname.startsWith("/order/track") || pathname.startsWith("/watch/shorts") || pathname.startsWith("/order/checkout");
+  const hide = !order || pathname.startsWith("/order") || pathname.startsWith("/watch/shorts") || pathname.startsWith("/bag");
   const stage = order ? orderStage(order, s.completedOrders, now) : "received";
   return (
     <AnimatePresence>

@@ -399,6 +399,12 @@ export const actions = {
     if (!opts.silent) toast({ title: `${line.label} added`, body: line.detail, href: "/order/checkout", action: "Checkout" });
     return line;
   },
+  replaceDrink(lineId: string, selection: DrinkSelection) {
+    const line = toCartLine(selection, lineId);
+    set((s) => ({ ...s, cafeCart: s.cafeCart.map((l) => (l.lineId === lineId ? line : l)) }));
+    toast({ title: `${line.label} updated`, body: line.detail });
+    return line;
+  },
   updateDrinkQty(lineId: string, quantity: number) {
     set((s) => ({
       ...s,
@@ -415,7 +421,7 @@ export const actions = {
   removeFavorite(id: string) {
     set((s) => ({ ...s, favorites: s.favorites.filter((f) => f.id !== id) }));
   },
-  placeCafeOrder(opts: { tipRate: number; promo?: string; useReward?: boolean; scheduledFor?: string; address?: string }): CafeOrder | null {
+  placeCafeOrder(opts: { tipRate: number; promo?: string; useReward?: boolean; scheduledFor?: string; address?: string; customerName?: string }): CafeOrder | null {
     const s0 = getState();
     if (!s0.cafeCart.length) return null;
     const rewardCredit = opts.useReward ? Math.min(...s0.cafeCart.map((l) => l.unitPrice)) : 0;
@@ -427,6 +433,8 @@ export const actions = {
       location: s0.cafeLocation,
       fulfillment: s0.fulfillment,
       scheduledFor: opts.scheduledFor,
+      customerName: opts.customerName?.slice(0, 40) ?? (s0.signedIn ? s0.profile.name : undefined),
+      deliveryAddress: s0.fulfillment === "delivery" ? opts.address?.slice(0, 160) : undefined,
       lines: s0.cafeCart,
       subtotal: totals.subtotal,
       tax: totals.tax,
@@ -507,6 +515,7 @@ export const actions = {
   },
   cancelSubscription(id: string) {
     set((s) => ({ ...s, subscriptions: s.subscriptions.filter((x) => x.id !== id) }));
+    toast({ title: "Subscription cancelled", body: "No more shipments will go out. You can start a new one anytime." });
   },
 
   // content

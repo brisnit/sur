@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Immersive } from "@/components/shell/AppShell";
 import { DetailSkeleton } from "@/components/ui/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -83,8 +84,11 @@ async function SeriesPageBody({ params }: { params: PageProps<"/watch/series/[sl
 
 export default function SeriesPage({ params }: PageProps<"/watch/series/[slug]">) {
   return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <SeriesPageBody params={params} />
-    </Suspense>
+    <>
+      <Immersive />
+      <Suspense fallback={<DetailSkeleton />}>
+        <SeriesPageBody params={params} />
+      </Suspense>
+    </>
   );
 }

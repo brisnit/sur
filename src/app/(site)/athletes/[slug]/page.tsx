@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Immersive } from "@/components/shell/AppShell";
 import { DetailSkeleton } from "@/components/ui/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -202,8 +203,11 @@ async function AthletePageBody({ params }: { params: PageProps<"/athletes/[slug]
 
 export default function AthletePage({ params }: PageProps<"/athletes/[slug]">) {
   return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <AthletePageBody params={params} />
-    </Suspense>
+    <>
+      <Immersive />
+      <Suspense fallback={<DetailSkeleton />}>
+        <AthletePageBody params={params} />
+      </Suspense>
+    </>
   );
 }

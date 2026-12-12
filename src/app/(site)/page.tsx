@@ -1,3 +1,4 @@
+import { Immersive } from "@/components/shell/AppShell";
 import { Hero } from "@/components/home/Hero";
 import { MorningRitual } from "@/components/home/MorningRitual";
 import {
@@ -21,6 +22,7 @@ import {
 export default function HomePage() {
   return (
     <>
+      <Immersive />
       <Hero />
       <MorningRitual />
       <FeaturedFilm />

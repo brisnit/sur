@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Immersive } from "@/components/shell/AppShell";
 import { DetailSkeleton } from "@/components/ui/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -136,8 +137,11 @@ async function StoryPageBody({ params }: { params: PageProps<"/journal/[slug]">[
 
 export default function StoryPage({ params }: PageProps<"/journal/[slug]">) {
   return (
-    <Suspense fallback={<DetailSkeleton />}>
-      <StoryPageBody params={params} />
-    </Suspense>
+    <>
+      <Immersive />
+      <Suspense fallback={<DetailSkeleton />}>
+        <StoryPageBody params={params} />
+      </Suspense>
+    </>
   );
 }

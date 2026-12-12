@@ -1,3 +1,4 @@
+import { Immersive } from "@/components/shell/AppShell";
 import type { Metadata } from "next";
 import { ContinueWatching, FilmBrowser, SeriesRail, ShortsTeaser, WatchHero } from "@/components/watch/WatchLanding";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = { title: "Sur TV", description: "Original adve
 export default function WatchPage() {
   return (
     <>
+      <Immersive />
       <WatchHero />
       <ContinueWatching />
       <SeriesRail />

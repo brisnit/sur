@@ -334,7 +334,7 @@ export const products: Product[] = [
     inventory: { "3 × 12 oz": 30 },
     subscribable: false,
     badge: "Save",
-    art: { bag: "#D8C7A6", label: "#17120E", ink: "#17120E", motif: "sun" },
+    art: { bag: "#D8C7A6", label: "#F3E9D2", ink: "#17120E", motif: "sun" },
     kind: "bundle",
     films: [],
     related: ["gaviota-house-blend", "dawn-patrol", "uppers-espresso-blend"],
