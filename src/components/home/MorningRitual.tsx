@@ -31,7 +31,7 @@ export function MorningRitual() {
   const usualItem = usual && menuItemById(usual.selection.menuItemId);
   const desc = usual ? describeSelection(usual.selection) : null;
   const open = hour >= loc.open[0] && hour < loc.open[1];
-  const name = hydrated && s.signedIn ? s.profile.name : null;
+  const name = hydrated && s.signedIn ? s.profile.name.split(" ")[0] : null;
 
   const reorder = () => {
     if (!usual) return;

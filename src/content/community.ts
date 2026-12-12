@@ -15,7 +15,7 @@ const c = (id: string, author: string, body: string, createdAt = "2026-12-09T15:
 
 const seeds: Seed[] = [
   ["p01", "salty.marco", "photo", ["surf-heavy-slab"], "Got my feet wet at 6:05 and didn't get out until the coffee wore off.", "surf", "San Clemente", 412, { recognition: "Clip of the Week", challenge: "dawn-patrol-challenge", credit: "@mesa.mia", comments: [c("c1", "hb.hank", "That drop! Who was shooting?"), c("c2", "mesa.mia", "Me, from the sand with a very long lens 🙂", "2026-12-09T16:02:00Z")] }],
-  ["p02", "oceangirl.ash", "story", ["coast-laguna-cove"], "Year one of learning to surf at 34.", "surf", "Laguna Beach", 268, { recognition: "First Wave", challenge: "your-first-wave", story: "I stood up for the first time on a Tuesday in April. Nobody saw it. I told the barista anyway. Eight months later I can paddle out without panicking and I've learned that the lineup is mostly people being nice to each other. If you're thinking about starting: start.", comments: [c("c3", "britt", "This made my morning. See you out there.")] }],
+  ["p02", "oceangirl.ash", "story", ["coast-laguna-cove"], "Year one of learning to surf at 34.", "surf", "Laguna Beach", 268, { recognition: "First Wave", challenge: "your-first-wave", story: "I stood up for the first time on a Tuesday in April. Nobody saw it. I told the barista anyway. Eight months later I can paddle out without panicking and I've learned that the lineup is mostly people being nice to each other. If you're thinking about starting: start.", comments: [c("c3", "markbell", "This made my morning. See you out there.")] }],
   ["p03", "dirtbag.dylan", "photo", ["bmx-speed-blur"], "Fresh lips after the rain. Junie's crew built these by hand.", "bmx", "Orange County", 190, { tagged: ["junie-park"] }],
   ["p04", "ob.lou", "photo", ["coast-ob-pier-dusk"], "Pier rat sunset report: small, clean, perfect for nobody but me.", "surf", "Ocean Beach", 156, { recognition: "Local Legend" }],
   ["p05", "mesa.mia", "collection", ["skate-plaza-palms", "skate-manual-plaza", "skate-ollie-gap"], "Three rolls of film from the Saturday jam. Developed at home, scanned badly, love them anyway.", "skate", "Costa Mesa", 233, { recognition: "Featured Photographer", staffPick: true }],
@@ -25,7 +25,7 @@ const seeds: Seed[] = [
   ["p09", "trailmix.tess", "photo", ["mtb-pov-boardwalk"], "Day 12 of Thirty Days Outside. My bike is muddier than I am.", "mtb", "Orange County", 97, { challenge: "thirty-days-outside" }],
   ["p10", "rideordie.ray", "photo", ["moto-holeshot"], "Got the holeshot, lost it by turn two. Still smiling.", "moto", "Inland Empire", 88],
   ["p11", "powder.pia", "photo", ["snow-low-carve"], "Same ritual: coffee in the car, then cold water. Frozen kind this time.", "snow", "Eastern Sierra", 121],
-  ["p12", "britt", "photo", ["coffee-iced-terrace"], "My usual, on the patio, before the longboard comes out.", "coffee", "San Clemente", 64, { challenge: "film-your-ritual" }],
+  ["p12", "markbell", "photo", ["coffee-iced-terrace"], "My usual, on the patio, before the longboard comes out.", "coffee", "San Clemente", 64, { challenge: "film-your-ritual" }],
   ["p13", "salty.marco", "photo", ["surf-paddle-out"], "Paddle out math: 4 kids, 1 job, 45 minutes. Worth it.", "surf", "Dana Point", 77],
   ["p14", "oceangirl.ash", "photo", ["community-cleanup-crew"], "Beach cleanup crew pulled 40 lbs this morning. Coffee was on Sur.", "outdoor", "Laguna Beach", 260, { challenge: "beach-cleanup-challenge", staffPick: true }],
   ["p15", "mesa.mia", "photo", ["surf-spray-bw"], "Black and white because the color was boring. The wave was not.", "photography", "Orange County", 189, { credit: "@mesa.mia" }],
@@ -36,7 +36,7 @@ const seeds: Seed[] = [
   ["p20", "grom.eli", "photo", ["skate-beach-bowl"], "Flat day = bowl day.", "skate", "San Clemente", 66, { minorAccount: true }],
   ["p21", "trailmix.tess", "photo", ["mtb-lift-crew"], "Crew day. Lifts, laps, burritos.", "mtb", "Big Bear", 94],
   ["p22", "powder.pia", "photo", ["snow-park-method"], "Spring park laps. Goggle tan acquired.", "snow", "Eastern Sierra", 103],
-  ["p23", "britt", "photo", ["surf-golden-hour"], "Logged till sunset. Lena's lesson finally clicked.", "surf", "Laguna Beach", 118, { tagged: ["lena-brandt"], recognition: "Session of the Month" }],
+  ["p23", "markbell", "photo", ["surf-golden-hour"], "Logged till sunset. Lena's lesson finally clicked.", "surf", "Laguna Beach", 118, { tagged: ["lena-brandt"], recognition: "Session of the Month" }],
   ["p24", "mesa.mia", "photo", ["skate-street-flip"], "Teo trying the same line for the fortieth time. Landed it on 41.", "skate", "Ocean Beach", 207, { tagged: ["teo-alvarez"], recognition: "Rising Talent" }],
   ["p25", "salty.marco", "photo", ["surf-shorebreak-walk"], "Walking back with a smile and a ding.", "surf", "San Clemente", 52],
   ["p26", "hb.hank", "photo", ["community-cleanup-tent"], "Cleanup check-in tent is set up. Bring gloves, we have coffee.", "outdoor", "Huntington Beach", 83, { challenge: "beach-cleanup-challenge" }],

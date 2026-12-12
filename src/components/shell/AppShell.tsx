@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowRight, Clapperboard, Coffee, Home, Menu, Search, ShoppingBag, User, Waves, X } from "lucide-react";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { Wordmark } from "@/components/brand/Wordmark";
+import { Logo } from "@/components/brand/Logo";
 import { Photo } from "@/components/media/Photo";
 import { Sheet } from "@/components/ui/Sheet";
 import { locationBySlug } from "@/content/places";
@@ -134,13 +134,12 @@ function TopBar({ pathname, onMenu, onSearch, onDemo }: { pathname: string; onMe
       className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,color,box-shadow] duration-500 ease-[var(--ease-out)] ${
         transparent ? "text-paper" : "bg-canvas/92 text-ink shadow-[0_1px_0_var(--line)] backdrop-blur-md"
       } ${hidden && !reduce ? "-translate-y-full lg:translate-y-0" : ""}`}
-      style={{ paddingTop: "var(--safe-t)", ["--wm-bg" as string]: transparent ? "transparent" : "var(--sur-canvas)" }}
+      style={{ paddingTop: "var(--safe-t)" }}
     >
       {transparent && <div className="pointer-events-none absolute inset-0 -z-10 h-[140%] bg-gradient-to-b from-black/45 to-transparent" aria-hidden />}
       <div className="container-x flex h-[var(--nav-h)] items-center gap-4">
-        <Link href="/" className="-ml-1 flex items-center p-1 text-[15px]">
-          <Wordmark />
-          <span className="sr-only"> home</span>
+        <Link href="/" className="-ml-1 flex items-center p-1" aria-label="Sur Coffee Roasters home">
+          <Logo className="h-7 sm:h-8" label={null} />
         </Link>
         <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label="Primary">
           {primaryNav.map((item) => {
@@ -295,8 +294,8 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="container-x flex h-[var(--nav-h)] items-center justify-between" style={{ marginTop: "var(--safe-t)" }}>
-            <Link href="/" onClick={onClose} className="text-[15px]" style={{ ["--wm-bg" as string]: "var(--sur-espresso)" }}>
-              <Wordmark />
+            <Link href="/" onClick={onClose} className="p-1" aria-label="Sur Coffee Roasters home">
+              <Logo className="h-7" label={null} />
             </Link>
             <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10" aria-label="Close menu" autoFocus>
               <X className="h-6 w-6" />
@@ -465,6 +464,7 @@ function Footer() {
     <footer className="theme-ink pb-safe-tab relative overflow-hidden lg:pb-0">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
+          <Logo className="mb-10 h-12" />
           <p className="display display-l leading-[0.82]">
             The ritual
             <br />

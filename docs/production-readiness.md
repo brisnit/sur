@@ -6,7 +6,7 @@ This build is a **complete, demonstration-mode product**. Every journey works en
 
 | # | Item | Owner | Detail |
 |---|---|---|---|
-| 1 | **Brand approval** | Sur | Official logo, colors and type; sign-off on "The Ritual of Adventure" as a platform line |
+| 1 | **Brand approval** | Sur | Logo received; still needed: colors, type, an SVG logo and an approved app icon; sign-off on "The Ritual of Adventure" as a platform line |
 | 2 | **Supabase project** | Eng | Create the project, push migrations, seed, Storage bucket and Auth (email OTP); see [database.md](database.md) |
 | 3 | **Data layer switch-over** | Eng | Replace demo store actions with Supabase queries and RPCs, following the mapping in [architecture.md](architecture.md). Keep the demo store for `NEXT_PUBLIC_DEMO_MODE=true` previews |
 | 4 | **Staff auth** | Eng | Replace the demo passcode with Supabase Auth plus `user_roles`. The demo sign-in already refuses to run outside demo mode |

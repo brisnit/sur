@@ -154,7 +154,7 @@ test.describe("user journeys", () => {
     await page.getByRole("button", { name: /^Play / }).first().click();
     await page.waitForTimeout(4500);
     await page.getByRole("button", { name: /^Pause/ }).click();
-    const pos = await page.evaluate(() => JSON.parse(localStorage.getItem("sur-demo-v1")!).watch["dawn-patrol-san-clemente"].position as number);
+    const pos = await page.evaluate(() => JSON.parse(localStorage.getItem("sur-demo-v2")!).watch["dawn-patrol-san-clemente"].position as number);
     expect(pos).toBeGreaterThan(1);
     await go(page, "/watch");
     await expect(page.getByRole("heading", { name: "Continue watching" })).toBeVisible();

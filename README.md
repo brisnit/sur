@@ -108,4 +108,4 @@ No environment variables are needed. With none set, the app runs in **demo mode*
 
 Any Node 20+ host that runs Next.js works (Vercel, Fly, Render, a container). Set `NEXT_PUBLIC_SITE_URL`. Keep `NEXT_PUBLIC_DEMO_MODE=true` until Supabase Auth and payments are wired; see [production readiness](docs/production-readiness.md) for the launch checklist.
 
-Not affiliated with any athlete shown. Sur Coffee names and products are used for this concept with reference to the public website; replace placeholder logos with official brand files before any public release.
+Not affiliated with any athlete shown. Sur Coffee names and products are used for this concept with reference to the public website; the logo is Sur's official artwork, supplied by Sur.

@@ -14,7 +14,8 @@ Only facts we could read on the public site are stated as fact. Everything else 
 | Ordering | Café orders via Square Online (`surcoffee.square.site`); retail on Shopify; gift cards on Square | homepage, cafés |
 | Coffees | Gaviota House Blend, Dawn Patrol (dark), Uppers (espresso), Middles (half-caf), Lowers (Swiss Water decaf), Crooked Tree Holiday Blend, El Salvador Himalaya Candy, Hawaiian Ka'u, Buena Onda Mexico, Ritual of Adventure Instant, Roaster's Club subscription | homepage product cards |
 | Partners seen | Tenore (co-branded hoodie and tee), Fellow (brewing gear collection), Lost Surfboards (Bashams café) | homepage, cafés |
-| Not verifiable | Brand colors, fonts, logo artwork, café menu and prices, subscription discount and frequencies, full catalog (rate-limited) | n/a |
+| Supplied by Sur | Official logo (Sur Coffee Roasters lockup), added 2026-12-11. Cleaned to a transparent mask at `public/brand/`; the original files are in `public/icons/` | n/a |
+| Not verifiable | Brand colors, fonts, café menu and prices, subscription discount and frequencies, full catalog (rate-limited) | n/a |
 
 **Packaging colorways** visible in product imagery (Gaviota green, Dawn Patrol orange, Uppers blue, Lowers yellow) are the basis of the app palette. Exact brand hex values were not available, so tokens are our interpretation and should be replaced with official values.
 
@@ -26,7 +27,7 @@ The brief points at Red Bull's media model. We studied its public **information 
 - **Event discovery cards carry status.** Each card shows a status ("Registrations open", "Past event"), date, place and sport tag; recaps link to video.
 - **Editorial cards are lightweight:** category tag, read time, image, headline.
 
-What Sur does differently: commerce is the ritual, not a side lane. Films link to the coffee in them, athletes share an order you can place, and events award passport stamps. **No Red Bull visual identity, assets, layouts, copy or code were used.** The look (sun-over-horizon mark, League Gothic, packaging colors, paper grain) is original to this build.
+What Sur does differently: commerce is the ritual, not a side lane. Films link to the coffee in them, athletes share an order you can place, and events award passport stamps. **No Red Bull visual identity, assets, layouts, copy or code were used.** Apart from Sur's own logo, the look (League Gothic, packaging colors, paper grain) is original to this build.
 
 ## 3. Positioning
 
@@ -53,7 +54,7 @@ What Sur does differently: commerce is the ritual, not a side lane. Films link t
 
 ## 6. Open brand questions for Sur
 
-1. Official logo files, brand colors and type, to replace the placeholders.
+1. Brand colors and type, to replace our interpretation. An SVG of the logo, and an approved app icon or symbol (the current icon uses the SUR letters from the logo).
 2. Whether "The Ritual of Adventure" may be used as a platform line, beyond its use as a product name.
 3. Real athlete relationships. None are represented; the data model requires a verified partnership before any real athlete can be published.
 4. The café menu and prices, from Square Catalog.

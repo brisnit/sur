@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/Logo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, ArrowUpRight } from "lucide-react";
@@ -31,8 +32,8 @@ export function ConsoleChrome({ staff, children }: { staff: Staff; children: Rea
         <aside className="bg-espresso text-paper lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
           <div className="flex items-center justify-between gap-3 px-5 py-4 lg:block lg:py-6">
             <Link href="/admin" className="block">
-              <span className="display text-3xl leading-none">SUR</span>
-              <span className="label ml-2 text-paper/60 lg:ml-0 lg:block">Staff portal · demo</span>
+              <Logo className="h-8" />
+              <span className="label ml-2 text-paper/60 lg:mt-3 lg:ml-0 lg:block">Staff portal · demo</span>
             </Link>
             <Link href="/" className="label flex items-center gap-1 text-paper/70 hover:text-paper lg:mt-4">
               View site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />

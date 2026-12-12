@@ -292,7 +292,7 @@ export const athleteBySlug = (slug: string) => athletes.find((a) => a.slug === s
 
 /** Fictional community members. Avatars are landscape or abstract crops, never identifiable people. */
 export const members: Member[] = [
-  { handle: "britt", name: "Britt", hometown: "San Clemente", bio: "Iced oat latte loyalist. Weekend longboarder.", interests: ["surf", "coffee", "travel"], avatar: "coast-sunrise-glass" },
+  { handle: "markbell", name: "Mark Bell", hometown: "San Clemente", bio: "Iced oat latte loyalist. Weekend longboarder.", interests: ["surf", "coffee", "travel"], avatar: "coast-sunrise-glass" },
   { handle: "salty.marco", name: "Marco D.", hometown: "Dana Point", bio: "Dad, dentist, dawn patroller.", interests: ["surf"], avatar: "surf-paddle-out" },
   { handle: "oceangirl.ash", name: "Ashley R.", hometown: "Laguna Beach", bio: "Learning to surf at 34. Never too late.", interests: ["surf", "outdoor"], avatar: "coast-laguna-cove" },
   { handle: "dirtbag.dylan", name: "Dylan K.", hometown: "Lake Forest", bio: "Shovel in one hand, coffee in the other.", interests: ["bmx", "mtb"], avatar: "bmx-speed-blur" },

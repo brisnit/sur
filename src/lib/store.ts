@@ -35,7 +35,7 @@ import type {
 } from "./types";
 import { sanitizeRegion } from "./visibility";
 
-const KEY = "sur-demo-v1";
+const KEY = "sur-demo-v2";
 
 export type Profile = {
   name: string;
@@ -109,8 +109,8 @@ export const initialState: DemoState = {
   signedIn: true,
   onboarded: true,
   profile: {
-    name: "Britt",
-    handle: "britt",
+    name: "Mark Bell",
+    handle: "markbell",
     hometown: "San Clemente, CA",
     bio: "Iced oat latte loyalist. Weekend longboarder.",
     interests: ["surf", "coffee", "travel"],
@@ -384,7 +384,7 @@ export const actions = {
   },
   signIn() {
     set((s) => ({ ...s, signedIn: true }));
-    toast({ title: "Signed in as Britt", body: "Demo member account." });
+    toast({ title: "Signed in as Mark Bell", body: "Demo member account." });
   },
   signOut() {
     set((s) => ({ ...s, signedIn: false }));

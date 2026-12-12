@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AthleteCard, EventRow, FilmCard, PostCard, ProductCard, StoryCard } from "@/components/cards";
 import { Stamp } from "@/components/club/Stamp";
-import { SunMark, Wordmark } from "@/components/brand/Wordmark";
+import { Logo } from "@/components/brand/Logo";
 import { athletes } from "@/content/athletes";
 import { stamps } from "@/content/club";
 import { communityPosts } from "@/content/community";
@@ -67,13 +67,15 @@ export default function DesignSystem() {
 
       <Section id="brand" title="Brand">
         <div className="flex flex-wrap items-center gap-10">
-          <Wordmark className="text-4xl" />
-          <span className="rounded-sm bg-espresso p-4 text-paper [--wm-bg:var(--sur-espresso)]">
-            <Wordmark className="text-4xl" />
+          <Logo className="h-14" />
+          <span className="rounded-sm bg-espresso p-6 text-paper">
+            <Logo className="h-14" />
           </span>
-          <SunMark className="h-16 w-16 text-sunrise" />
+          <span className="rounded-sm bg-sunrise p-6 text-espresso">
+            <Logo className="h-14" />
+          </span>
         </div>
-        <p className="mt-4 max-w-xl text-sm text-muted">Placeholder wordmark and original sun-over-horizon mark. Replace with Sur&apos;s official logo files when provided.</p>
+        <p className="mt-4 max-w-xl text-sm text-muted">Sur Coffee Roasters logo, official artwork supplied by Sur. One mask, any ink: it takes the current text color.</p>
       </Section>
 
       <Section id="color" title="Color · WCAG contrast">

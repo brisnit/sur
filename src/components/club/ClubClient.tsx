@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/Logo";
 import { Gift, Info, Lock, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
@@ -60,8 +61,8 @@ export function ClubClient() {
             <motion.div initial={{ rotate: -6, y: 30, opacity: 0 }} animate={{ rotate: -3, y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="mx-auto w-[300px] rounded-[18px] bg-paper p-5 text-ink [--muted:#65584a] shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="display text-3xl leading-none">SUR</p>
-                  <p className="label text-[9px] text-muted">Ritual Club</p>
+                  <Logo className="h-7" />
+                  <p className="label mt-1 text-[9px] text-muted">Ritual Club</p>
                 </div>
                 <span className="label rounded-full bg-sunrise px-2 py-0.5 text-[10px] text-espresso">{current.name}</span>
               </div>
