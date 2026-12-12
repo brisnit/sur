@@ -196,17 +196,18 @@ export function EventRow({ event, compact = false }: { event: SurEvent; compact?
   const loc = locationBySlug(event.location);
   const full = event.registered >= event.capacity;
   return (
-    <Link href={`/events/${event.slug}`} className="group grid grid-cols-[64px_1fr_auto] items-center gap-4 border-t rule py-5 md:grid-cols-[110px_1fr_220px_auto] md:gap-8">
+    <Link href={`/events/${event.slug}`} className={`group grid items-center gap-4 border-t rule py-5 ${compact ? "grid-cols-[56px_1fr]" : "grid-cols-[64px_1fr_auto] md:grid-cols-[110px_1fr_220px_auto] md:gap-8"}`}>
       <div className="text-center">
         <p className="label text-accent-text">{monthShort(event.start)}</p>
-        <p className="numeral text-5xl md:text-7xl">{dayNum(event.start)}</p>
+        <p className={`numeral ${compact ? "text-5xl" : "text-5xl md:text-7xl"}`}>{dayNum(event.start)}</p>
       </div>
       <div className="min-w-0">
         <p className="label text-muted">
           {event.kind} · {fmtDay(event.start)} {fmtTime(event.start)}
         </p>
-        <h3 className="display mt-1 text-[1.65rem] leading-[0.95] transition-colors group-hover:text-accent-text md:text-4xl">{event.title}</h3>
+        <h3 className={`display mt-1 leading-[0.95] transition-colors group-hover:text-accent-text ${compact ? "text-[1.65rem]" : "text-[1.65rem] md:text-4xl"}`}>{event.title}</h3>
         {!compact && <p className="mt-1.5 line-clamp-1 text-sm text-muted">{event.dek}</p>}
+        {compact && <span className={`label mt-2 inline-block rounded-full px-2.5 py-1 ${full ? "border border-current/30" : "bg-sunrise text-espresso"}`}>{full ? "Waitlist" : `${event.capacity - event.registered} spots`}</span>}
       </div>
       {!compact && (
         <div className="hidden md:block">
@@ -214,7 +215,7 @@ export function EventRow({ event, compact = false }: { event: SurEvent; compact?
           <p className="text-sm text-muted">{event.price}</p>
         </div>
       )}
-      <span className={`label hidden rounded-full px-3 py-1.5 sm:inline-block ${full ? "bg-ink/10" : "bg-sunrise text-espresso"}`}>{full ? "Waitlist" : `${event.capacity - event.registered} spots`}</span>
+      {!compact && <span className={`label hidden justify-self-end whitespace-nowrap rounded-full px-3 py-1.5 sm:inline-block ${full ? "border border-current/30" : "bg-sunrise text-espresso"}`}>{full ? "Waitlist" : `${event.capacity - event.registered} spots`}</span>}
     </Link>
   );
 }
