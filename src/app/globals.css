@@ -75,7 +75,13 @@
 .theme-sand {
   --bg: var(--sur-sand);
   --surface: #dccaa6;
+  --surface-2: #cdb78c;
+  --fg: var(--sur-ink);
   --muted: #55483a;
+  --line: rgb(27 22 18 / 0.16);
+  --line-strong: rgb(27 22 18 / 0.85);
+  --accent-text: #7f2e12; /* 5.1:1 on sand */
+  color-scheme: light;
   background: var(--bg);
   color: var(--fg);
 }

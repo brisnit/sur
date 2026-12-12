@@ -54,32 +54,32 @@ async function EventBody({ params }: { params: PageProps<"/events/[slug]">["para
       <section className="container-x grid gap-10 pb-14 pt-6 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <dl className="grid gap-4 border-y border-line-strong py-5 sm:grid-cols-3">
-            <div className="flex gap-3">
-              <CalendarDays className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-              <div>
-                <dt className="label text-muted">Date</dt>
+            <div className="relative pl-8">
+              <dt className="label text-muted">
+                <CalendarDays className="absolute left-0 top-0.5 h-5 w-5" aria-hidden />
+                Date
+              </dt>
                 <dd>{fmtDate(e.start, { weekday: "long", month: "long", day: "numeric" })}</dd>
               </div>
-            </div>
-            <div className="flex gap-3">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-              <div>
-                <dt className="label text-muted">Time</dt>
+            <div className="relative pl-8">
+              <dt className="label text-muted">
+                <Clock className="absolute left-0 top-0.5 h-5 w-5" aria-hidden />
+                Time
+              </dt>
                 <dd>
                   {fmtTime(e.start)} – {fmtTime(e.end)}
                 </dd>
               </div>
-            </div>
-            <div className="flex gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-              <div>
-                <dt className="label text-muted">Where</dt>
+            <div className="relative pl-8">
+              <dt className="label text-muted">
+                <MapPin className="absolute left-0 top-0.5 h-5 w-5" aria-hidden />
+                Where
+              </dt>
                 <dd>
                   {e.venue}
                   <span className="block text-sm text-muted">{e.address}</span>
                 </dd>
               </div>
-            </div>
           </dl>
           <div className="mt-8 space-y-4 text-lg leading-relaxed">
             {e.description.map((p) => (

@@ -3,24 +3,19 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Clock, MapPin, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
 import { ConditionsCard } from "@/components/conditions/ConditionsCard";
 import { Photo } from "@/components/media/Photo";
 import { menuItemById } from "@/content/menu";
 import { locationBySlug } from "@/content/places";
 import { describeSelection, money, unitPrice } from "@/lib/pricing";
 import { actions, useDemo, useHydrated } from "@/lib/store";
+import { useNow } from "@/lib/clock";
 
 const TZ = "America/Los_Angeles";
 
 function useLocalClock() {
-  const [now, setNow] = useState<Date | null>(null);
-  useEffect(() => {
-    setNow(new Date());
-    const t = setInterval(() => setNow(new Date()), 15_000);
-    return () => clearInterval(t);
-  }, []);
-  return now;
+  const t = useNow(15_000);
+  return t ? new Date(t) : null;
 }
 
 export function MorningRitual() {
@@ -99,7 +94,7 @@ export function MorningRitual() {
             </div>
           ) : (
             <div className="mt-8 border-t border-line-strong pt-6">
-              <p className="lede max-w-lg text-muted">Pick your local, save your usual and it'll be one tap from here every morning.</p>
+              <p className="lede max-w-lg text-muted">Pick your local, save your usual and it&apos;ll be one tap from here every morning.</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/order" className="btn btn-primary">
                   Start an order <ArrowRight className="h-4 w-4" />

@@ -33,7 +33,7 @@ export default function ShopPage() {
               </Link>
             </div>
           </div>
-          <Link href={`/shop/${feature.slug}`} className="group relative block aspect-square md:aspect-[5/6]" aria-label={`${feature.title}, ${feature.tagline}`}>
+          <Link href={`/shop/${feature.slug}`} className="group relative block aspect-square md:aspect-[5/6]">
             <div className="absolute inset-x-[6%] bottom-0 top-[8%] rounded-t-full" style={{ background: feature.art.bag, opacity: 0.18 }} aria-hidden />
             <ProductArt product={feature} className="absolute inset-0 h-full w-full p-[10%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-y-3" />
             <span className="absolute bottom-6 left-0 bg-paper px-3 py-2 text-ink">

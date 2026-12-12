@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { AthleteCard } from "@/components/cards";
 import { Photo } from "@/components/media/Photo";
 import { FollowButton } from "@/components/ui/Actions";
@@ -25,16 +25,12 @@ export function AthleteDirectory() {
   const [loc, setLoc] = useState("all");
   const [tier, setTier] = useState("all");
   const sportsAvailable = [...new Set(athletes.map((a) => a.sport))];
-  const list = useMemo(
-    () =>
-      athletes.filter(
+  const list = athletes.filter(
         (a) =>
           (sport === "all" || a.sport === sport) &&
           (loc === "all" || a.homeLocation === loc) &&
           (tier === "all" || a.tier === tier) &&
           (!q || `${a.name} ${a.discipline} ${a.hometown}`.toLowerCase().includes(q.toLowerCase())),
-      ),
-    [q, sport, loc, tier],
   );
   const featured = athletes[0];
   const featuredFilm = films.find((f) => f.athletes.includes(featured.slug));

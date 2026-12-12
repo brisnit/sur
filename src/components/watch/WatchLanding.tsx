@@ -22,7 +22,7 @@ export function WatchHero() {
         <p className="display text-[clamp(5rem,22vw,22rem)] leading-[0.75] text-paper/95" aria-hidden>
           Sur TV
         </p>
-        <h1 className="sr-only">Sur TV — Sur's original adventure films</h1>
+        <h1 className="sr-only">Sur TV — Sur&apos;s original adventure films</h1>
         <div className="mt-6 grid gap-6 border-t border-white/20 pt-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <p className="label text-sunrise">New · The Sur Sessions · Ep 1</p>

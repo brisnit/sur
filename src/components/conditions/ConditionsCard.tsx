@@ -6,20 +6,20 @@ import type { Conditions } from "@/lib/conditions";
 import { relative } from "@/lib/format";
 
 export function useConditions(region: string) {
-  const [data, setData] = useState<Conditions | null>(null);
-  const [error, setError] = useState(false);
+  const [result, setResult] = useState<{ region: string; data?: Conditions; error?: boolean } | null>(null);
   useEffect(() => {
     let alive = true;
-    setData(null);
     fetch(`/api/conditions?region=${encodeURIComponent(region)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => alive && setData(d))
-      .catch(() => alive && setError(true));
+      .then((d: Conditions) => alive && setResult({ region, data: d }))
+      .catch(() => alive && setResult({ region, error: true }));
     return () => {
       alive = false;
     };
   }, [region]);
-  return { data, error };
+  // Results for a previous region are ignored, so switching regions shows the loading state.
+  const current = result?.region === region ? result : null;
+  return { data: current?.data ?? null, error: Boolean(current?.error) };
 }
 
 export function SourceBadge({ c }: { c: Conditions }) {

@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { roleLabels, rolePermissions } from "@/lib/roles";
 import type { Role } from "@/lib/types";
@@ -20,8 +20,8 @@ export function LoginForm({ demo }: { demo: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const [error, setError] = useState<string | null>(null);
-  const { register, handleSubmit, watch, formState } = useForm<Form>({ resolver: zodResolver(schema), defaultValues: { name: "", role: "community_moderator", passcode: "" } });
-  const role = watch("role");
+  const { register, handleSubmit, control, formState } = useForm<Form>({ resolver: zodResolver(schema), defaultValues: { name: "", role: "community_moderator", passcode: "" } });
+  const role = useWatch({ control, name: "role" });
   const { errors, isSubmitting } = formState;
 
   async function onSubmit(v: Form) {

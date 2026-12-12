@@ -43,6 +43,7 @@ export function OrderMenu() {
     const key = params.toString();
     if (!key || handled.current === key) return;
     handled.current = key;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time handoff from a deep link (?item, ?ritual…), then the URL is cleaned */
     const location = params.get("location");
     if (location && locationBySlug(location)) actions.setCafeLocation(location);
     const item = params.get("item");
@@ -58,6 +59,7 @@ export function OrderMenu() {
       }
     }
     if (params.get("customize") === "usual" && s.favorites[0]) setTarget({ selection: s.favorites[0].selection, context: s.favorites[0].name });
+    /* eslint-enable react-hooks/set-state-in-effect */
     router.replace("/order", { scroll: false });
   }, [hydrated, params, router, s.favorites]);
 
@@ -176,7 +178,7 @@ export function OrderMenu() {
             <ul className="scrollbar-none flex gap-1 overflow-x-auto py-3">
               {grouped.map((g) => (
                 <li key={g.category}>
-                  <a id={`chip-${catId(g.category)}`} href={`#${catId(g.category)}`} className="chip whitespace-nowrap" aria-current={activeCat === g.category ? "true" : undefined} aria-pressed={activeCat === g.category}>
+                  <a id={`chip-${catId(g.category)}`} href={`#${catId(g.category)}`} className="chip whitespace-nowrap" aria-current={activeCat === g.category ? "true" : undefined} data-active={activeCat === g.category}>
                     {g.category}
                   </a>
                 </li>

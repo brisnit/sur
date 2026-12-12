@@ -22,7 +22,7 @@ export function Wordmark({ className = "", compact = false }: { className?: stri
       <SunMark className="h-[1.35em] w-[1.35em]" />
       <span className="display leading-none tracking-[0.04em]" style={{ fontSize: "1.65em" }}>
         Sur
-      </span>
+      </span>{" "}
       {!compact && <span className="label hidden translate-y-[1px] opacity-70 sm:inline">Coffee</span>}
     </span>
   );

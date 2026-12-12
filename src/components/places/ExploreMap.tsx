@@ -54,6 +54,18 @@ export function ExploreMap() {
     [],
   );
   const visible = items.filter((i) => filter === "all" || i.type === filter);
+  // Spread pins that would overlap so every one stays a full-size touch target (WCAG 2.5.8).
+  // The map is stylized and labelled "not to scale", so nudging a pin a few percent is honest.
+  const placed = useMemo(() => {
+    const out: { id: string; x: number; y: number }[] = [];
+    for (const i of visible) {
+      const x = (px(i.lng) / W) * 100;
+      let y = (py(i.lat) / H) * 100;
+      while (out.some((o) => Math.abs(o.x - x) < 10 && Math.abs(o.y - y) < 9)) y += 9;
+      out.push({ id: i.id, x, y: Math.min(y, 96) });
+    }
+    return new Map(out.map((o) => [o.id, o]));
+  }, [visible]);
   const sorted = me ? [...visible].sort((a, b) => haversine(me, a) - haversine(me, b)) : visible;
   const current = items.find((i) => i.id === sel) ?? items[0];
   const cafe = current.type === "cafe" ? locations.find((l) => `cafe:${l.slug}` === current.id) : undefined;
@@ -133,11 +145,11 @@ export function ExploreMap() {
                 aria-pressed={on}
                 aria-label={`${i.name}${i.type === "cafe" ? ", Sur café" : ""}`}
                 className={`group absolute -translate-x-1/2 -translate-y-full transition-transform ${on ? "z-10 scale-110" : "hover:scale-110"}`}
-                style={{ left: `${(px(i.lng) / W) * 100}%`, top: `${(py(i.lat) / H) * 100}%` }}
+                style={{ left: `${placed.get(i.id)!.x}%`, top: `${placed.get(i.id)!.y}%` }}
               >
-                <span className={`flex items-center gap-1.5 whitespace-nowrap rounded-full p-1 shadow-md md:pr-2.5 ${on ? "pr-2.5" : ""} ${on ? "bg-ink text-paper" : i.type === "cafe" ? "bg-sunrise text-espresso" : "bg-paper text-ink"}`}>
+                <span className={`flex items-center gap-1.5 whitespace-nowrap rounded-full p-1 shadow-md ${on ? "pr-2.5" : ""} ${on ? "bg-ink text-paper" : i.type === "cafe" ? "bg-sunrise text-espresso" : "bg-paper text-ink"}`}>
                   <span className={`grid h-6 w-6 place-items-center rounded-full ${i.type === "cafe" ? "bg-espresso text-paper" : "bg-kelp text-paper"}`}>{i.type === "cafe" ? <Coffee className="h-3.5 w-3.5" /> : <TreePine className="h-3.5 w-3.5" />}</span>
-                  <span className={`label text-[10px] ${on ? "" : "hidden md:inline"}`}>{i.name}</span>
+                  <span className={`label text-[10px] ${on ? "" : "sr-only"}`}>{i.name}</span>
                 </span>
                 <span className={`mx-auto block h-2 w-0.5 ${on ? "bg-ink" : "bg-espresso/60"}`} />
               </button>

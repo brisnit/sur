@@ -14,6 +14,7 @@ import { campaigns } from "@/lib/admin-ops";
 import { fmtDate, fmtTime, relative } from "@/lib/format";
 import { openStatus } from "@/lib/hours";
 import { can, roleLabels, rolePermissions, type Permission } from "@/lib/roles";
+import { useNow } from "@/lib/clock";
 import { allPosts, useDemo, useHydrated } from "@/lib/store";
 import type { Role } from "@/lib/types";
 import { moderate, runOp } from "./api";
@@ -54,10 +55,11 @@ export function Overview() {
   const s = useDemo();
   const hydrated = useHydrated();
   const staff = useStaff();
-  if (!hydrated) return <Loading />;
+  const now = useNow();
+  if (!hydrated || !now) return <Loading />;
   const counts = { pending: allPosts(s).filter((p) => p.status === "pending").length };
   const openReports = s.reports.filter((r) => r.status === "open").length;
-  const nearlyFull = events.filter((e) => e.registered / e.capacity >= 0.85 && new Date(e.start).getTime() > Date.now()).length;
+  const nearlyFull = events.filter((e) => e.registered / e.capacity >= 0.85 && new Date(e.start).getTime() > now).length;
   const paused = s.ops.orderingPaused.length;
   const tiles: { label: string; value: number; href: string; p: Permission; hint: string }[] = [
     { label: "Posts to review", value: counts.pending, href: "/admin/moderation", p: "community.moderate", hint: "Pending approval" },
@@ -193,7 +195,8 @@ export function EventsAdmin() {
   const s = useDemo();
   const hydrated = useHydrated();
   const [busy, run] = useBusy();
-  if (!hydrated) return <Loading />;
+  const now = useNow();
+  if (!hydrated || !now) return <Loading />;
   const upcoming = [...events].sort((a, b) => a.start.localeCompare(b.start));
   return (
     <>
@@ -216,7 +219,7 @@ export function EventsAdmin() {
               const mine = s.registrations.filter((r) => r.eventSlug === e.slug && r.status === "registered").length;
               const going = Math.min(e.capacity, e.registered + mine);
               const pct = Math.round((going / e.capacity) * 100);
-              const past = new Date(e.end).getTime() < Date.now();
+              const past = new Date(e.end).getTime() < now;
               const closed = s.ops.rsvpClosed.includes(e.slug);
               return (
                 <tr key={e.slug}>

@@ -23,7 +23,8 @@ export function Marquee() {
   const words = ["Watch", "Discover", "Participate", "Connect", "Order", "Shop", "Explore"];
   const row = [...words, ...words];
   return (
-    <div className="overflow-hidden border-y border-line-strong bg-sunrise py-3 text-espresso" aria-label="Watch. Discover. Participate. Connect. Order. Shop. Explore.">
+    <div className="overflow-hidden border-y border-line-strong bg-sunrise py-3 text-espresso">
+      <p className="sr-only">Watch. Discover. Participate. Connect. Order. Shop. Explore.</p>
       <div className="flex w-max animate-marquee motion-reduce:animate-none" aria-hidden>
         {[0, 1].map((k) => (
           <div key={k} className="flex shrink-0 items-center">
@@ -174,9 +175,8 @@ export function CoffeeOfWeek() {
           <ProductArt product={p} className="mx-auto aspect-[4/5] w-[78%] max-w-[460px] drop-shadow-[0_40px_50px_rgba(0,0,0,.35)] md:w-full" />
         </Reveal>
       </div>
-      <span className="numeral pointer-events-none absolute -bottom-10 right-4 select-none text-[28vw] opacity-[0.07] md:text-[18vw]" aria-hidden>
-        Wk. 50
-      </span>
+      {/* Decorative: rendered via CSS content so it isn't part of the page text. */}
+      <span data-text="Wk. 50" className="numeral pointer-events-none absolute -bottom-10 right-4 select-none text-[28vw] opacity-[0.07] before:content-[attr(data-text)] md:text-[18vw]" aria-hidden />
     </section>
   );
 }

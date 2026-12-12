@@ -55,13 +55,13 @@ export function ShopBrowser() {
       <nav aria-label="Shop categories" className="scrollbar-none -mx-[var(--gutter)] mt-4 overflow-x-auto px-[var(--gutter)]">
         <ul className="flex gap-2 pb-1">
           <li>
-            <Link href={href(null)} scroll={false} className="chip whitespace-nowrap" aria-pressed={!active}>
+            <Link href={href(null)} scroll={false} className="chip whitespace-nowrap" aria-current={!active ? "page" : undefined} data-active={!active}>
               All
             </Link>
           </li>
           {cats.map((c) => (
             <li key={c}>
-              <Link href={href(c)} scroll={false} className="chip whitespace-nowrap" aria-pressed={active === c}>
+              <Link href={href(c)} scroll={false} className="chip whitespace-nowrap" aria-current={active === c ? "page" : undefined} data-active={active === c}>
                 {c}
               </Link>
             </li>

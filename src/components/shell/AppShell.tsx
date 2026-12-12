@@ -14,6 +14,7 @@ import { actions, activeOrder, orderStage, resolveAuth, useAuthRequest, useDemo,
 import { search, type SearchHit } from "@/lib/search";
 import { useSafeReducedMotion } from "@/lib/motion";
 import { Toaster } from "./Toaster";
+import { useNow } from "@/lib/clock";
 
 const IMMERSIVE = /^\/($|watch\/?$|watch\/(?!shorts)[^/]+$|watch\/series\/|athletes\/[^/]+$|events\/[^/]+$|journal\/[^/]+$|sports\/[^/]+$|locations\/[^/]+$|lineup\/challenges\/[^/]+$|club$|about$)/;
 
@@ -137,8 +138,9 @@ function TopBar({ pathname, onMenu, onSearch, onDemo }: { pathname: string; onMe
     >
       {transparent && <div className="pointer-events-none absolute inset-0 -z-10 h-[140%] bg-gradient-to-b from-black/45 to-transparent" aria-hidden />}
       <div className="container-x flex h-[var(--nav-h)] items-center gap-4">
-        <Link href="/" className="-ml-1 flex items-center p-1 text-[15px]" aria-label="Sur home">
+        <Link href="/" className="-ml-1 flex items-center p-1 text-[15px]">
           <Wordmark />
+          <span className="sr-only"> home</span>
         </Link>
         <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label="Primary">
           {primaryNav.map((item) => {
@@ -237,15 +239,10 @@ const STAGE_LABEL = { received: "Order received", preparing: "Being prepared", r
 function ActiveOrderPill({ pathname }: { pathname: string }) {
   const s = useDemo();
   const hydrated = useHydrated();
-  const [now, setNow] = useState(0);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 3000);
-    return () => clearInterval(t);
-  }, []);
-  const order = hydrated ? activeOrder(s, now) : undefined;
+  const now = useNow(3000);
+  const order = hydrated && now ? activeOrder(s, now) : undefined;
   const hide = !order || pathname.startsWith("/order") || pathname.startsWith("/watch/shorts") || pathname.startsWith("/bag");
-  const stage = order ? orderStage(order, s.completedOrders, now) : "received";
+  const stage = order && now ? orderStage(order, s.completedOrders, now) : "received";
   return (
     <AnimatePresence>
       {!hide && order && (

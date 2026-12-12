@@ -14,8 +14,10 @@ export function NotificationsClient() {
   const [now, setNow] = useState(0);
   useEffect(() => {
     if (!hydrated || unread) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- snapshot what was unread on arrival, then mark all read in the store */
     setNow(Date.now());
     setUnread(new Set(s.notifications.filter((n) => !n.read).map((n) => n.id)));
+    /* eslint-enable react-hooks/set-state-in-effect */
     actions.markNotificationsRead();
   }, [hydrated, unread, s.notifications]);
 

@@ -57,7 +57,7 @@ export function ClubClient() {
             )}
           </div>
           {hydrated && s.signedIn && (
-            <motion.div initial={{ rotate: -6, y: 30, opacity: 0 }} animate={{ rotate: -3, y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="mx-auto w-[300px] rounded-[18px] bg-paper p-5 text-ink shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
+            <motion.div initial={{ rotate: -6, y: 30, opacity: 0 }} animate={{ rotate: -3, y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 120, damping: 16 }} className="mx-auto w-[300px] rounded-[18px] bg-paper p-5 text-ink [--muted:#65584a] shadow-[0_30px_60px_-20px_rgba(0,0,0,.7)]">
               <div className="flex items-start justify-between">
                 <div>
                   <p className="display text-3xl leading-none">SUR</p>

@@ -5,6 +5,7 @@ import { Photo, photoCredit } from "@/components/media/Photo";
 import { Immersive } from "@/components/shell/AppShell";
 import { MaskReveal, Reveal } from "@/components/ui/Reveal";
 import { locations } from "@/content/places";
+import { integrationStatus } from "@/lib/integrations/status";
 
 export const metadata: Metadata = { title: "About Sur", description: "Four friends, a trip to Oaxaca, and a coffee company built to do as much good as possible from farm to cup." };
 
@@ -92,6 +93,24 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section className="container-x py-16" aria-labelledby="whats-real">
+        <h2 id="whats-real" className="label-lg">What&apos;s connected in this build</h2>
+        <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {integrationStatus().map((i) => (
+            <li key={i.id} className="rounded-sm border border-line p-4">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-semibold">{i.name}</p>
+                <span className={`label rounded-full px-2 py-1 text-[10px] ${i.state === "verified" ? "bg-kelp text-paper" : i.state === "configured" ? "bg-lowers/50" : "bg-ink/10"}`}>
+                  {i.state === "verified" ? "Live" : i.state === "configured" ? "Configured · unverified" : "Demo"}
+                </span>
+              </div>
+              <p className="mt-1 text-sm text-muted">{i.purpose}</p>
+              <p className="mt-2 text-xs">{i.note}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

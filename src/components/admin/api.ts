@@ -8,7 +8,8 @@ async function post<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401) {
-    window.location.href = `/admin/login?next=${encodeURIComponent(window.location.pathname)}`;
+    // Full reload on purpose: the staff layout re-checks the (now missing) session on the server.
+    window.location.assign(new URL(`/admin/login?next=${encodeURIComponent(window.location.pathname)}`, window.location.origin));
     throw new Error("Session expired");
   }
   if (!res.ok) throw new Error((data as { error?: string }).error ?? "Something went wrong.");

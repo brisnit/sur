@@ -59,7 +59,8 @@ export function SplitHeadline({ text, className = "" }: { text: string; classNam
   const reduce = useSafeReducedMotion();
   const words = text.split(" ");
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
           <motion.span

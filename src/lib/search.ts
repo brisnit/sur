@@ -49,5 +49,5 @@ export function search(query: string, limit = 24): SearchHit[] {
     .filter((d) => d.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map(({ text: _text, ...hit }) => hit);
+    .map(({ score, type, title, subtitle, href, image }) => ({ score, type, title, subtitle, href, image }));
 }

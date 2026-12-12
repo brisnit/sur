@@ -3,6 +3,22 @@ import type { SurEvent } from "./types";
 const stamp = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
+/** RFC 5545 §3.1: lines longer than 75 octets are folded with CRLF + a single space. */
+export function fold(line: string): string {
+  const bytes = new TextEncoder();
+  const out: string[] = [];
+  let cur = "";
+  for (const ch of line) {
+    const limit = out.length ? 74 : 75; // continuation lines start with a space
+    if (bytes.encode(cur + ch).length > limit) {
+      out.push(cur);
+      cur = ch;
+    } else cur += ch;
+  }
+  out.push(cur);
+  return out.join("\r\n ");
+}
+
 /** RFC 5545 calendar file for one event, with a reminder the evening before. */
 export function eventIcs(e: SurEvent, origin = "https://sur.example"): string {
   return [
@@ -25,7 +41,9 @@ export function eventIcs(e: SurEvent, origin = "https://sur.example"): string {
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
-  ].join("\r\n");
+  ]
+    .map(fold)
+    .join("\r\n");
 }
 
 export function googleCalendarUrl(e: SurEvent) {

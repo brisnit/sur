@@ -4,7 +4,8 @@ import { useSafeReducedMotion } from "@/lib/motion";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useMediaQuery } from "@/lib/clock";
 import { Photo } from "@/components/media/Photo";
 import type { PhotoId } from "@/content/media";
 import { footage } from "@/content/watch";
@@ -23,10 +24,14 @@ export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const reduceData = useMediaQuery("(prefers-reduced-data: reduce)");
+  const [userPlaying, setPlaying] = useState<boolean | null>(null);
+  const playing = userPlaying ?? !reduceMotion;
   const [muted, setMuted] = useState(true);
   const [visible, setVisible] = useState(true);
-  const [saveData, setSaveData] = useState(false);
+  const dataSaver = useSaveData();
+  const saveData = reduceData || dataSaver;
   const [tick, setTick] = useState(0);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -36,15 +41,10 @@ export function Hero() {
   const lineY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-80%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
-  useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData || window.matchMedia("(prefers-reduced-data: reduce)").matches) setSaveData(true);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
-
   // Pause when offscreen or when the tab is hidden (and when Activity hides this route).
   useEffect(() => {
     const el = ref.current;
+    const video = videoRef.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 });
     io.observe(el);
@@ -53,7 +53,7 @@ export function Hero() {
     return () => {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
-      videoRef.current?.pause();
+      video?.pause();
     };
   }, []);
 
@@ -169,14 +169,15 @@ export function Hero() {
           <ol className="grid flex-1 grid-cols-3 gap-3 md:gap-6" aria-label="Featured stories">
             {SLIDES.map((s, i) => (
               <li key={s.id}>
-                <button onClick={() => go(i)} className="group w-full text-left" aria-current={i === index ? "true" : undefined} aria-label={`${s.kicker}: ${s.title}`}>
+                <button onClick={() => go(i)} className="group w-full text-left" aria-current={i === index ? "true" : undefined}>
                   <span className="block h-[2px] w-full overflow-hidden bg-paper/25">
                     <span className="block h-full bg-paper" style={{ width: i < index ? "100%" : i === index ? `${tick}%` : "0%", transition: i === index ? "none" : "width 300ms" }} />
                   </span>
-                  <span className={`label mt-2.5 hidden text-[10px] transition-opacity sm:block ${i === index ? "opacity-100" : "opacity-55 group-hover:opacity-90"}`}>
+                  <span className={`label sr-only mt-2.5 text-[10px] transition-opacity sm:not-sr-only sm:block ${i === index ? "opacity-100" : "opacity-55 group-hover:opacity-90"}`}>
                     0{i + 1} — {s.kicker}
                   </span>
-                  <span className={`mt-1 hidden truncate text-sm font-medium transition-opacity md:block ${i === index ? "opacity-100" : "opacity-55"}`}>{s.title}</span>
+                  {" "}
+                  <span className={`sr-only mt-1 truncate text-sm font-medium transition-opacity md:not-sr-only md:block ${i === index ? "opacity-100" : "opacity-55"}`}>{s.title}</span>
                 </button>
               </li>
             ))}
@@ -197,5 +198,14 @@ export function Hero() {
         Now featuring: {slide.kicker}, {slide.title}
       </p>
     </section>
+  );
+}
+
+/** Data Saver (Network Information API) — false where unsupported and on the server. */
+function useSaveData() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData),
+    () => false,
   );
 }

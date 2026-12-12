@@ -93,7 +93,7 @@ async function ProductBody({ params }: { params: PageProps<"/shop/[slug]">["para
                   <div className="col-span-2">
                     <dt className="label mb-2 text-muted">Roast</dt>
                     <dd>
-                      <div className="grid grid-cols-4 gap-1" aria-label={`${p.roast} roast`}>
+                      <div className="grid grid-cols-4 gap-1" role="img" aria-label={`${p.roast} roast`}>
                         {ROASTS.map((r) => (
                           <span key={r} className={`h-2 rounded-full ${ROASTS.indexOf(r) <= ROASTS.indexOf(p.roast!) ? "bg-ink" : "bg-ink/10"}`} />
                         ))}
@@ -178,7 +178,7 @@ async function ProductBody({ params }: { params: PageProps<"/shop/[slug]">["para
           <ul className="grid gap-6 md:grid-cols-3">
             {p.reviews.map((r) => (
               <li key={r.name} className="border-t border-line-strong pt-4">
-                <p className="flex gap-0.5" aria-label={`${r.rating} out of 5`}>
+                <p className="flex gap-0.5" role="img" aria-label={`${r.rating} out of 5`}>
                   {Array.from({ length: 5 }, (_, i) => (
                     <Star key={i} className={`h-4 w-4 ${i < r.rating ? "fill-current text-sunrise" : "text-line-strong"}`} aria-hidden />
                   ))}

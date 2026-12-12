@@ -67,6 +67,7 @@ export function VideoPlayer({ video, autoPlay = false, className = "", onEnded }
     if (!isStills) vid.current?.play().catch(() => setPlaying(false));
   }, [started, video.slug, duration, isStills]);
 
+  const pauseRef = useRef<() => void>(() => {});
   const pause = useCallback(() => {
     setPlaying(false);
     vid.current?.pause();
@@ -110,6 +111,8 @@ export function VideoPlayer({ video, autoPlay = false, className = "", onEnded }
   }, [isStills, playing, duration, save, onEnded]);
 
   useEffect(() => {
+    // Starting playback drives the <video> element (an external system); it runs once per autoPlay change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (autoPlay) play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlay]);
@@ -132,8 +135,9 @@ export function VideoPlayer({ video, autoPlay = false, className = "", onEnded }
       document.removeEventListener("fullscreenchange", onFs);
     };
   }, []);
-  const pauseRef = useRef(pause);
-  pauseRef.current = pause;
+  useLayoutEffect(() => {
+    pauseRef.current = pause;
+  });
   // Next.js keeps hidden routes mounted with <Activity>; stop playback when this route is hidden.
   useLayoutEffect(() => () => pauseRef.current(), []);
 
@@ -235,7 +239,7 @@ export function VideoPlayer({ video, autoPlay = false, className = "", onEnded }
               className="absolute inset-0 z-10 block w-full text-left"
               exit={{ opacity: 0, scale: 1.03 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              aria-label={`Play ${video.title}`}
+              aria-label={`Play ${video.title} — ${video.runtimeLabel} · ${isStills ? "Photo film" : "Demo footage"}`}
             >
               <ViewTransition name={`film-${video.slug}`}>
                 <Photo id={video.poster} alt="" className="absolute inset-0" sizes="100vw" position={video.posterPosition} preload />

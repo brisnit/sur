@@ -3,11 +3,11 @@
 import { Check, Coffee, MapPin, Navigation, Package, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { locationBySlug } from "@/content/places";
 import { money } from "@/lib/pricing";
 import { actions, orderStage, useDemo, useHydrated } from "@/lib/store";
 import type { OrderStatus } from "@/lib/types";
+import { useNow } from "@/lib/clock";
 
 const pickupSteps: { id: OrderStatus; label: string; sub: string }[] = [
   { id: "received", label: "Received", sub: "The café has your order." },
@@ -25,12 +25,7 @@ const deliverySteps: { id: OrderStatus; label: string; sub: string }[] = [
 export function OrderTracker({ id }: { id: string }) {
   const s = useDemo();
   const hydrated = useHydrated();
-  const [now, setNow] = useState(0);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
+  const now = useNow(1000);
 
   if (!hydrated || !now) return <div className="min-h-[70vh] bg-espresso" aria-busy="true" />;
   const order = s.orders.find((o) => o.id === id);

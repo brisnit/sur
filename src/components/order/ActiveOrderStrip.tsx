@@ -2,9 +2,9 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { locationBySlug } from "@/content/places";
 import { activeOrder, orderStage, useDemo, useHydrated } from "@/lib/store";
+import { useNow } from "@/lib/clock";
 
 const stageLabel = { received: "Received", preparing: "Being made", ready: "Ready for pickup", out_for_delivery: "On the way", completed: "Completed", delivered: "Delivered", cancelled: "Cancelled" } as const;
 
@@ -12,15 +12,10 @@ const stageLabel = { received: "Received", preparing: "Being made", ready: "Read
 export function ActiveOrderStrip() {
   const s = useDemo();
   const hydrated = useHydrated();
-  const [now, setNow] = useState(0);
-  useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 3000);
-    return () => clearInterval(t);
-  }, []);
+  const now = useNow(3000);
   const o = hydrated && now ? activeOrder(s, now) : undefined;
   if (!o) return null;
-  const stage = orderStage(o, s.completedOrders, now);
+  const stage = orderStage(o, s.completedOrders, now ?? undefined);
   return (
     <Link href={`/order/track/${o.id}`} className="block bg-kelp text-paper" aria-live="polite">
       <span className="container-x flex items-center justify-between gap-3 py-3">

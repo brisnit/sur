@@ -3,7 +3,7 @@
 import { ArrowRight, Plus, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { PostCard } from "@/components/cards";
 import { Photo } from "@/components/media/Photo";
 import { DaysLeft } from "@/components/ui/DaysLeft";
@@ -12,6 +12,7 @@ import { locationBySlug, sports } from "@/content/places";
 import { FEEDS, feedLabels, feedPosts, type Feed } from "@/lib/feeds";
 import { allPosts, useDemo, useHydrated } from "@/lib/store";
 import type { SportSlug } from "@/lib/types";
+import { useNow } from "@/lib/clock";
 
 const EMPTY: Record<Feed, { title: string; body: string; href: string; cta: string }> = {
   "for-you": { title: "Nothing here yet", body: "Follow a few people and pick your interests to tune this feed.", href: "/onboarding", cta: "Pick interests" },
@@ -30,8 +31,7 @@ export function LineupFeed() {
   const router = useRouter();
   const feed = (FEEDS as readonly string[]).includes(params.get("feed") ?? "") ? (params.get("feed") as Feed) : "for-you";
   const sport = (params.get("sport") as SportSlug | null) ?? null;
-  const [now, setNow] = useState(0);
-  useEffect(() => setNow(Date.now()), []);
+  const now = useNow();
 
   const posts = useMemo(() => {
     const source = hydrated ? allPosts(s) : communityPosts;

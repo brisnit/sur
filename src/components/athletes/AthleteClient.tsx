@@ -58,7 +58,7 @@ export function RitualCard({ slug }: { slug: string }) {
               <Pencil className="h-4 w-4" /> Make it yours
             </button>
           </div>
-          <p className="label mt-5 opacity-70">Shared by {first} · fictional demo athlete · you can change anything before you order</p>
+          <p className="label mt-5">Shared by {first} · fictional demo athlete · you can change anything before you order</p>
         </div>
         <motion.div className="relative md:col-span-5" initial={{ rotate: -4, y: 40, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ type: "spring", damping: 18, stiffness: 120 }}>
           <div className="relative mx-auto aspect-[4/5] w-[80%] bg-paper p-3 shadow-[0_40px_60px_-30px_rgba(0,0,0,.6)]">

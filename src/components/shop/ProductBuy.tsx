@@ -50,7 +50,7 @@ export function ProductBuy({ product }: { product: Product }) {
             return (
               <button key={o.label} type="button" role="radio" aria-checked={size === o.label} disabled={out} onClick={() => setSize(o.label)} className={`chip min-w-[3.5rem] justify-center aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper disabled:line-through disabled:opacity-40`}>
                 {o.label}
-                {product.sizes && product.sizes.length > 1 && <span className="opacity-60">{money(o.price)}</span>}
+                {product.sizes && product.sizes.length > 1 && <span className={size === o.label ? "opacity-80" : "text-muted"}>{money(o.price)}</span>}
               </button>
             );
           })}

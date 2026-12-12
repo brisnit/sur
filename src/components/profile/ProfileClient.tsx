@@ -3,7 +3,6 @@
 import { ArrowRight, Settings, Stamp } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { AthleteChip } from "@/components/cards";
 import { Photo } from "@/components/media/Photo";
 import { SubscriptionManager } from "@/components/shop/Subscribe";
@@ -17,6 +16,7 @@ import { fmtDate, fmtTime } from "@/lib/format";
 import { describeSelection, money } from "@/lib/pricing";
 import { balanceOf, lifetimeOf, tierFor } from "@/lib/rewards";
 import { actions, allPosts, orderStage, requireMember, useDemo, useHydrated } from "@/lib/store";
+import { useNow } from "@/lib/clock";
 
 const TABS = [
   { id: "overview", label: "Overview" },
@@ -43,8 +43,7 @@ export function ProfileClient() {
   const params = useSearchParams();
   const router = useRouter();
   const tab = (TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "overview") as Tab;
-  const [now, setNow] = useState(0);
-  useEffect(() => setNow(Date.now()), []);
+  const now = useNow() ?? 0;
 
   if (!hydrated) return <div className="min-h-[70vh]" aria-busy="true" />;
   if (!s.signedIn)
@@ -72,7 +71,7 @@ export function ProfileClient() {
       <header className="theme-ink">
         <div className="container-x flex flex-wrap items-end gap-6 pb-8 pt-10 md:pt-14">
           <Photo id={s.profile.avatar} alt="" className="h-24 w-24 shrink-0 rounded-full ring-4 ring-sunrise md:h-32 md:w-32" sizes="128px" />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-full sm:basis-0">
             <p className="label text-sunrise">{current.name} · Ritual Club</p>
             <h1 className="display display-l leading-[0.85]">{s.profile.name}</h1>
             <p className="label mt-1 text-paper/70">
