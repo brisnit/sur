@@ -360,6 +360,9 @@ export function activeOrder(s: DemoState, t = Date.now()) {
   });
 }
 
+/** Rewards involving in-person meetups with adults are never offered to members under 18. */
+export const ADULT_ONLY_REWARDS: string[] = ["r-meetup"];
+
 // ————— actions —————
 export const actions = {
   reset() {
@@ -581,6 +584,7 @@ export const actions = {
     visibility: Visibility;
     localImage?: string;
     cover: PhotoId;
+    video?: string;
   }): CommunityPost {
     const s0 = getState();
     const post: CommunityPost = {
@@ -589,6 +593,7 @@ export const actions = {
       authorName: s0.profile.name,
       kind: input.kind,
       media: [input.cover],
+      video: input.video,
       caption: input.caption.trim().slice(0, 300),
       story: input.story?.trim().slice(0, 2000) || undefined,
       sport: input.sport,
@@ -611,6 +616,23 @@ export const actions = {
       return n;
     });
     return post;
+  },
+  /** Author edits after "changes requested": the post returns to the review queue. */
+  resubmitPost(id: string, patch: { caption?: string; region?: string; story?: string }) {
+    set((s) => {
+      const { [id]: _dropped, ...moderation } = s.moderation;
+      void _dropped;
+      return {
+        ...s,
+        moderation,
+        myPosts: s.myPosts.map((p) =>
+          p.id === id
+            ? { ...p, caption: patch.caption?.trim().slice(0, 300) ?? p.caption, story: patch.story?.trim().slice(0, 2000) ?? p.story, region: patch.region !== undefined ? sanitizeRegion(patch.region) || "Undisclosed" : p.region, status: "pending" as const }
+            : p,
+        ),
+      };
+    });
+    toast({ title: "Resubmitted for review", body: "Thanks for the edits." });
   },
   deleteMyPost(id: string) {
     set((s) => ({ ...s, myPosts: s.myPosts.filter((p) => p.id !== id) }));
@@ -679,6 +701,10 @@ export const actions = {
     const r = rewardsCatalog.find((x) => x.id === rewardId);
     if (!r) return false;
     const s0 = getState();
+    if (s0.profile.isMinor && ADULT_ONLY_REWARDS.includes(r.id)) {
+      toast({ title: "Not available for under-18 members", body: "In-person meetups are for members 18 and over.", tone: "warn" });
+      return false;
+    }
     if (balanceOf(s0.ledger) < r.cost) {
       toast({ title: "Not enough points yet", body: `${r.cost - balanceOf(s0.ledger)} more to go.`, tone: "warn" });
       return false;

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { ProductArt } from "@/components/product/ProductArt";
@@ -117,10 +117,8 @@ export function Finder() {
           <span key={s.key} className={`h-1 rounded-full transition-colors duration-500 ${i < step || done ? "bg-sunrise" : i === step ? "bg-ink" : "bg-ink/10"}`} />
         ))}
       </div>
-
-      <AnimatePresence mode="wait" custom={dir}>
         {!done ? (
-          <motion.section key={step} custom={dir} initial={{ opacity: 0, x: dir * 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -40 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="pt-10 md:pt-16" aria-labelledby="q">
+          <motion.section key={step} custom={dir} initial={{ opacity: 0, x: dir * 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="pt-10 md:pt-16" aria-labelledby="q">
             <h1 id="q" className="display display-l max-w-3xl leading-[0.88]">
               {STEPS[step].q}
             </h1>
@@ -210,7 +208,6 @@ export function Finder() {
             </p>
           </motion.section>
         )}
-      </AnimatePresence>
     </div>
   );
 }

@@ -180,7 +180,9 @@ export function PostCard({ post, priority }: { post: CommunityPost; priority?: b
       <div className="mt-2.5 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-sm">
-            <span className="font-semibold">@{post.author}</span> <span className="text-muted">· {post.region}</span>
+            <span className="font-semibold">@{post.author}</span>
+            {/* Region is never shown for members under 18. */}
+            {!post.minorAccount && <span className="text-muted"> · {post.region}</span>}
           </p>
           {post.kind !== "story" && <p className="mt-0.5 line-clamp-2 text-sm text-muted">{post.caption}</p>}
         </div>
